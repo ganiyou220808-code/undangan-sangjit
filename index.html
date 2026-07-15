@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="web-title">The Sangjit Ceremony of Gani & Ellen</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        imperial: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            600: '#dc2626',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        },
+                        gold: {
+                            100: '#fdf6e2',
+                            200: '#fbe9b9',
+                            400: '#f6cd66',
+                            500: '#f3bc3c',
+                            600: '#d4af37', /* Traditional Gold */
+                            700: '#b89020',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel Decorative', 'serif'],
+                        cursive: ['Great Vibes', 'cursive'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css for entrance animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #450a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 2px;
+        }
+
+        /* Cherry blossom canvas positioning */
+        #blossom-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Premium Chinese Palace Window Lattice Pattern + Radiant Red Gradient */
+        .premium-oriental-bg {
+            background-color: #2a0202;
+            background-image: 
+                radial-gradient(circle at center, #7f1d1d 0%, #200101 80%, #0d0000 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='none' stroke='%23d4af37' stroke-opacity='0.15' stroke-width='1.2'/%3E%3Cpath d='M30 10l20 20-20 20-20-20z' fill='none' stroke='%23d4af37' stroke-opacity='0.08' stroke-width='0.8'/%3E%3Ccircle cx='30' cy='30' r='5' fill='none' stroke='%23d4af37' stroke-opacity='0.18' stroke-width='1'/%3E%3C/svg%3E");
+            background-blend-mode: overlay;
+        }
+
+        /* Chinese Key Pattern Meander Corner Frame */
+        .imperial-frame {
+            border: 2px solid #d4af37;
+            outline: 2px solid #d4af37;
+            outline-offset: -6px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .gold-border-glow {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .text-glow-gold {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Hanging Lantern Swing Animation */
+        @keyframes swing {
+            0%, 100% { transform: rotate(-3deg); transform-origin: top center; }
+            50% { transform: rotate(3deg); transform-origin: top center; }
+        }
+        .animate-swing {
+            animation: swing 3.5s ease-in-out infinite;
+        }
+
+        /* Spinning record animation for music */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin 10s linear infinite;
+        }
+
+        /* Safe area styling for mobile viewport height */
+        .app-height {
+            height: 100vh;
+            height: -webkit-fill-available;
+        }
+    </style>
+</head>
+<body class="bg-stone-950 md:bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] md:from-imperial-900 md:to-stone-950 text-stone-100 font-sans min-h-screen flex items-center justify-center overflow-hidden antialiased">
+
+    <!-- MAIN MOBILE CONTAINER FRAME (Optimized for Mobile/HP Screen with Red Crimson Theme) -->
+    <div class="relative w-full max-w-md bg-imperial-950 shadow-[0_0_60px_rgba(0,0,0,0.95)] h-screen overflow-hidden flex flex-col mx-auto md:border-x-4 md:border-gold-600/50">
+        
+        <!-- Canvas for Floating Cherry Blossom / Mei Hwa Petals -->
+        <canvas id="blossom-canvas"></canvas>
+
+        <!-- Background Music Audio (Traditional Chinese Shenxian Guzheng Instrumental) -->
+        <audio id="bg-music" loop preload="auto">
+            <source id="music-source" src="https://peritune.com/music/PerituneMaterial_Shenxian.mp3" type="audio/mp3">
+        </audio>
+
+        <!-- Fullscreen Envelope Cover Overlay -->
+        <div id="cover-overlay" class="absolute inset-0 z-50 flex flex-col items-center justify-between premium-oriental-bg p-6 text-center transition-all duration-1000 ease-in-out overflow-y-auto">
+            
+            <!-- Hanging Lanterns Decor (Left & Right) -->
+            <div class="absolute top-0 left-4 z-20 pointer-events-none">
+                <svg class="w-12 h-28 drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)] animate-swing" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="50" y1="0" x2="50" y2="40" stroke="#d4af37" stroke-width="3" />
+                    <path d="M30 40h40v10H30z" fill="#d4af37" />
+                    <ellipse cx="50" cy="100" rx="35" ry="50" fill="#dc2626" stroke="#d4af37" stroke-width="3"/>
+                    <ellipse cx="50" cy="100" rx="16" ry="50" fill="none" stroke="#b89020" stroke-width="1.5"/>
+                    <line x1="50" y1="50" x2="50" y2="150" stroke="#b89020" stroke-width="1.5"/>
+                    <path d="M30 150h40v10H30z" fill="#d4af37" />
+                    <line x1="50" y1="160" x2="50" y2="185" stroke="#d4af37" stroke-width="3" />
+                    <path d="M45 185h10l-2 15h-6z" fill="#d4af37" />
+                </svg>
+            </div>
+            <div class="absolute top-0 right-4 z-20 pointer-events-none">
+                <svg class="w-12 h-28 drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)] animate-swing" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation-delay: -1.75s;">
+                    <line x1="50" y1="0" x2="50" y2="40" stroke="#d4af37" stroke-width="3" />
+                    <path d="M30 40h40v10H30z" fill="#d4af37" />
+                    <ellipse cx="50" cy="100" rx="35" ry="50" fill="#dc2626" stroke="#d4af37" stroke-width="3"/>
+                    <ellipse cx="50" cy="100" rx="16" ry="50" fill="none" stroke="#b89020" stroke-width="1.5"/>
+                    <line x1="50" y1="50" x2="50" y2="150" stroke="#b89020" stroke-width="1.5"/>
+                    <path d="M30 150h40v10H30z" fill="#d4af37" />
+                    <line x1="50" y1="160" x2="50" y2="185" stroke="#d4af37" stroke-width="3" />
+                    <path d="M45 185h10l-2 15h-6z" fill="#d4af37" />
+                </svg>
+            </div>
+
+            <!-- Top Header Ornaments -->
+            <div class="w-full flex justify-between items-center text-gold-500 font-serif text-lg py-2 mt-4">
+                <span>囍</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] border-b border-gold-600/50 pb-0.5 font-bold">DOUBLE HAPPINESS</span>
+                <span>囍</span>
+            </div>
+
+            <!-- Main Invitation Envelope Card -->
+            <div class="w-full max-w-sm my-auto py-8 px-5 bg-gradient-to-b from-imperial-900 via-imperial-950 to-imperial-900 rounded-2xl relative overflow-hidden animate__animated animate__zoomIn imperial-frame">
+                
+                <!-- Majestic Golden Phoenix (Fenghuang) Left & Right Watermark background -->
+                <div class="absolute inset-0 opacity-[0.06] pointer-events-none flex items-center justify-between px-2">
+                    <!-- Phoenix Left -->
+                    <svg class="w-28 h-28 text-gold-500 transform scale-x-[-1]" fill="currentColor" viewBox="0 0 100 100">
+                        <path d="M10,50 C10,35 25,20 40,20 C50,20 55,30 50,40 C45,48 35,45 30,55 C25,65 35,75 30,85 C25,95 10,85 10,50 Z M45,30 C43,28 35,33 38,38 C41,43 47,32 45,30 Z M50,45 C60,45 70,55 80,50 C90,45 95,30 90,20 C85,35 75,35 65,30 C55,25 50,35 50,45 Z M40,65 C55,70 65,85 85,80 C75,70 60,65 50,60 C40,55 35,60 40,65 Z"/>
+                    </svg>
+                    <!-- Phoenix Right -->
+                    <svg class="w-28 h-28 text-gold-500" fill="currentColor" viewBox="0 0 100 100">
+                        <path d="M10,50 C10,35 25,20 40,20 C50,20 55,30 50,40 C45,48 35,45 30,55 C25,65 35,75 30,85 C25,95 10,85 10,50 Z M45,30 C43,28 35,33 38,38 C41,43 47,32 45,30 Z M50,45 C60,45 70,55 80,50 C90,45 95,30 90,20 C85,35 75,35 65,30 C55,25 50,35 50,45 Z M40,65 C55,70 65,85 85,80 C75,70 60,65 50,60 C40,55 35,60 40,65 Z"/>
+                    </svg>
+                </div>
+
+                <!-- Corner Golden Chinese Key Ornaments -->
+                <div class="absolute top-2 left-2 text-gold-500/50 text-sm">卍</div>
+                <div class="absolute top-2 right-2 text-gold-500/50 text-sm">卍</div>
+                <div class="absolute bottom-2 left-2 text-gold-500/50 text-sm">卍</div>
+                <div class="absolute bottom-2 right-2 text-gold-500/50 text-sm">卍</div>
+
+                <!-- Flowering Mei Hwa Watercolor Branch in background -->
+                <svg class="absolute -top-6 -right-6 w-32 h-32 opacity-25 pointer-events-none text-gold-400" fill="currentColor" viewBox="0 0 100 100">
+                    <path d="M90 10C80 20 60 25 50 35c-5 5-2 15-5 20-3 5-10 8-15 15C20 80 15 90 10 95M55 25c2-3 8-2 10 1s1 8-3 10-8-1-10-4 1-10 3-7zm-20 25c1-2 5-2 7 0s1 6-2 7-6-1-7-3 1-6 2-4z"/>
+                    <circle cx="60" cy="28" r="4" fill="#f87171" />
+                    <circle cx="40" cy="52" r="3.5" fill="#f87171" />
+                </svg>
+
+                <!-- Flowering Pine/Bonsai Branch in bottom left corner -->
+                <svg class="absolute -bottom-6 -left-6 w-24 h-24 opacity-25 pointer-events-none text-gold-400 transform rotate-90" fill="currentColor" viewBox="0 0 100 100">
+                    <path d="M10,90 Q30,70 40,50 Q50,30 75,20 C85,25 90,40 80,45 C70,50 65,40 55,45 C45,50 40,65 30,75 Z"/>
+                    <circle cx="45" cy="48" r="3" fill="#fbbf24" />
+                    <circle cx="65" cy="38" r="4" fill="#fbbf24" />
+                </svg>
+
+                <p class="text-gold-500 font-serif tracking-[0.25em] text-xs uppercase mb-1.5">Undangan Sangjit</p>
+                
+                <!-- Traditional Double Happiness Emblem with Glow and Phoenixes framing it -->
+                <div class="relative w-28 h-28 mx-auto my-3 flex items-center justify-center">
+                    <!-- Phoenix circular framing -->
+                    <svg class="absolute inset-0 w-full h-full text-gold-500/30 animate-spin-slow" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="50" cy="50" r="44" stroke-dasharray="6 4" />
+                        <circle cx="50" cy="50" r="38" stroke-dasharray="40 8" />
+                    </svg>
+                    <div class="w-16 h-16 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center shadow-lg border border-gold-300 z-10">
+                        <span class="text-imperial-950 font-serif text-3xl font-bold">囍</span>
+                    </div>
+                </div>
+
+                <h1 id="cover-couple-names" class="font-serif text-2xl text-gold-500 mb-1 tracking-wide">Gani & Ellen</h1>
+                <p id="cover-event-date" class="text-stone-300 italic text-xs mb-6">Kamis, 12 November 2026</p>
+
+                <div class="bg-imperial-950/90 border border-gold-600/30 p-4 rounded-xl mb-6">
+                    <p class="text-[10px] text-stone-400 uppercase tracking-widest mb-1.5">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                    <h3 id="guest-name" class="font-semibold text-base text-gold-400">Tamu Undangan Istimewa</h3>
+                    <p class="text-[9px] text-stone-500 mt-1 italic">*Mohon maaf bila ada kesalahan penulisan nama/gelar</p>
+                </div>
+
+                <!-- Open Button with Pulse effect -->
+                <button onclick="openInvitation()" class="group relative w-full py-3.5 bg-gradient-to-r from-gold-700 via-gold-500 to-gold-700 text-imperial-950 font-bold rounded-full shadow-lg hover:shadow-gold-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 font-sans tracking-widest text-xs uppercase">
+                    <i class="fa-solid fa-envelope-open mr-1.5 animate-pulse"></i> Buka Undangan
+                </button>
+            </div>
+
+            <!-- Bottom Note -->
+            <p id="cover-bottom-credit" class="text-[9px] text-gold-500/80 tracking-widest uppercase py-2">Gani & Ellen &middot; 2026</p>
+        </div>
+
+        <!-- Floating Audio Control -->
+        <button id="music-btn" onclick="toggleMusic()" class="absolute top-4 right-4 z-40 bg-gold-600/90 hover:bg-gold-500 text-imperial-950 w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-90 hidden">
+            <i id="music-icon" class="fa-solid fa-music text-sm"></i>
+        </button>
+
+        <!-- Main Content Area -->
+        <div id="main-content" class="flex-1 overflow-y-auto hidden scroll-smooth pb-8">
+            
+            <!-- SECTION 1: HERO / INTRO -->
+            <section id="hero" class="relative min-h-[92vh] flex flex-col justify-center items-center px-5 py-12 text-center bg-gradient-to-b from-imperial-950 via-imperial-900 to-imperial-950">
+                <!-- Background pattern with rich visibility -->
+                <div class="absolute inset-0 premium-oriental-bg opacity-30"></div>
+                
+                <!-- Detailed Majestic Phoenixes Left/Right framing the Hero Title -->
+                <div class="absolute top-10 left-0 w-full flex justify-between px-4 opacity-10 pointer-events-none">
+                    <svg class="w-24 h-24 text-gold-400 transform scale-x-[-1]" fill="currentColor" viewBox="0 0 100 100">
+                        <path d="M10,50 C10,35 25,20 40,20 C50,20 55,30 50,40 C45,48 35,45 30,55 C25,65 35,75 30,85 C25,95 10,85 10,50 Z"/>
+                    </svg>
+                    <svg class="w-24 h-24 text-gold-400" fill="currentColor" viewBox="0 0 100 100">
+                        <path d="M10,50 C10,35 25,20 40,20 C50,20 55,30 50,40 C45,48 35,45 30,55 C25,65 35,75 30,85 C25,95 10,85 10,50 Z"/>
+                    </svg>
+                </div>
+
+                <!-- Rich Hanging Bonsai Corner Graphics -->
+                <div class="absolute top-0 right-0 w-44 h-44 opacity-25 pointer-events-none text-gold-500">
+                    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M120,0 C100,20 80,30 60,20 C40,10 30,30 10,40 C0,45 15,60 30,50 C45,40 60,45 80,35" />
+                        <circle cx="50" cy="18" r="3" fill="#d4af37"/>
+                        <circle cx="25" cy="38" r="4.5" fill="#d4af37"/>
+                        <circle cx="75" cy="22" r="3.5" fill="#d4af37"/>
+                    </svg>
+                </div>
+
+                <div class="relative w-full space-y-6">
+                    <div class="animate__animated animate__fadeInDown">
+                        <span class="text-gold-500 font-serif text-6xl block mb-2 text-glow-gold">囍</span>
+                        <div class="h-0.5 w-24 bg-gradient-to-r from-transparent via-gold-600 to-transparent mx-auto"></div>
+                    </div>
+
+                    <p class="text-gold-500 font-serif tracking-widest text-xs uppercase">The Sangjit Celebration of</p>
+
+                    <h1 class="font-serif text-3.5xl text-gold-500 font-bold tracking-wide py-1 leading-tight text-glow-gold">
+                        <span id="hero-groom-name">Gani</span> 
+                        <span class="font-cursive text-3xl text-stone-300 block my-1">and</span> 
+                        <span id="hero-bride-name">Ellen</span>
+                    </h1>
+
+                    <p class="text-stone-300 tracking-wider text-xs uppercase font-medium">KAMIS, 12 NOVEMBER 2026</p>
+
+                    <div class="pt-8">
+                        <div class="text-gold-500/70 text-xs animate-bounce">
+                            Scroll Kebawah
+                            <i class="fa-solid fa-angles-down block mt-2 text-base"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PROFILES -->
+            <section id="profiles" class="py-12 px-5 premium-oriental-bg relative">
+                <!-- Rich overlapping lattice background -->
+                <div class="absolute inset-0 bg-gradient-to-b from-imperial-950/95 via-imperial-950/90 to-imperial-950/95"></div>
+                
+                <div class="relative w-full z-10">
+                    
+                    <div class="text-center mb-10">
+                        <span class="text-gold-500 font-serif text-2xl">囍</span>
+                        <h2 class="font-serif text-2xl text-gold-500 mt-1">Mempelai Sangjit</h2>
+                        <p class="text-stone-400 text-[10px] tracking-widest uppercase mt-0.5">Dua keluarga dipersatukan dalam kebahagiaan</p>
+                        <div class="h-0.5 w-16 bg-gold-600 mx-auto mt-2"></div>
+                    </div>
+
+                    <div class="space-y-12">
+                        <!-- Groom Profile -->
+                        <div class="text-center group">
+                            <!-- Premium Custom Oriental Gold Frame -->
+                            <div class="relative w-44 h-44 mx-auto mb-5 flex items-center justify-center">
+                                <div class="absolute inset-0 border-2 border-gold-600 transform rotate-45 group-hover:rotate-90 transition-transform duration-[1.5s] ease-out"></div>
+                                <div class="absolute inset-1.5 border border-gold-500/40"></div>
+                                <div class="w-[148px] h-[148px] overflow-hidden bg-imperial-900 border-2 border-gold-500 z-10 flex items-center justify-center">
+                                    <img id="groom-img" src="" alt="Groom" class="w-full h-full object-cover hidden">
+                                    <!-- Beautiful Inline SVG Silhouette (Default Premium Visual) -->
+                                    <svg id="groom-placeholder" class="w-24 h-24 text-gold-600/80" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 id="groom-fullname" class="font-serif text-xl text-gold-400 mb-0.5">Gani Ariyanto</h3>
+                            <p id="groom-rank" class="text-[10px] text-stone-400 uppercase tracking-widest mb-3">Putra</p>
+                            <p class="text-stone-300 text-xs leading-relaxed">
+                                Putra terkasih dari:<br>
+                                <span id="groom-father" class="font-semibold text-stone-200 text-sm">Bapak Suyanto</span><br>
+                                & <span id="groom-mother" class="font-semibold text-stone-200 text-sm">Ibu Ellen Wijaya</span>
+                            </p>
+                        </div>
+
+                        <!-- Divider decoration -->
+                        <div class="flex items-center justify-center gap-3 text-gold-500/50">
+                            <span class="h-px w-14 bg-gradient-to-r from-transparent to-gold-600"></span>
+                            <span class="text-base">囍</span>
+                            <span class="h-px w-14 bg-gradient-to-l from-transparent to-gold-600"></span>
+                        </div>
+
+                        <!-- Bride Profile with Phoenix backdrop -->
+                        <div class="text-center group relative">
+                            <!-- Subtle golden phoenix outline sitting behind the bride's details -->
+                            <div class="absolute inset-0 opacity-[0.05] pointer-events-none flex items-center justify-center">
+                                <svg class="w-44 h-44 text-gold-400" fill="currentColor" viewBox="0 0 100 100">
+                                    <path d="M10,50 C10,35 25,20 40,20 C50,20 55,30 50,40 C45,48 35,45 30,55 C25,65 35,75 30,85 C25,95 10,85 10,50 Z"/>
+                                </svg>
+                            </div>
+
+                            <!-- Premium Custom Oriental Gold Frame -->
+                            <div class="relative w-44 h-44 mx-auto mb-5 flex items-center justify-center">
+                                <div class="absolute inset-0 border-2 border-gold-600 transform rotate-45 group-hover:rotate-90 transition-transform duration-[1.5s] ease-out"></div>
+                                <div class="absolute inset-1.5 border border-gold-500/40"></div>
+                                <div class="w-[148px] h-[148px] overflow-hidden bg-imperial-900 border-2 border-gold-500 z-10 flex items-center justify-center">
+                                    <img id="bride-img" src="" alt="Bride" class="w-full h-full object-cover hidden">
+                                    <!-- Beautiful Inline SVG Silhouette (Default Premium Visual) -->
+                                    <svg id="bride-placeholder" class="w-24 h-24 text-gold-600/80" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 id="bride-fullname" class="font-serif text-xl text-gold-400 mb-0.5">Ellen Gracia Hindrawan</h3>
+                            <p id="bride-rank" class="text-[10px] text-stone-400 uppercase tracking-widest mb-3">Putri</p>
+                            <p class="text-stone-300 text-xs leading-relaxed relative z-10">
+                                Putri terkasih dari:<br>
+                                <span id="bride-father" class="font-semibold text-stone-200 text-sm">Bapak Billy Hindrawan</span><br>
+                                & <span id="bride-mother" class="font-semibold text-stone-200 text-sm">Ibu Ng Fang Fang</span>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 3: COUNTDOWN -->
+            <section id="countdown" class="py-10 bg-gradient-to-b from-imperial-950 to-stone-950 px-5 border-t border-b border-gold-600/30 relative">
+                <!-- Golden clouds overlaying on countdown background -->
+                <div class="absolute inset-0 premium-oriental-bg opacity-10 pointer-events-none"></div>
+                <div class="relative text-center">
+                    <!-- Phoenix Head Tail detailing the countdown header -->
+                    <div class="flex items-center justify-center gap-1.5 mb-1 text-gold-500/40">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 100 100"><path d="M10,50 Q30,40 50,50 T90,50" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+                        <p class="text-gold-500 font-serif tracking-widest text-[10px] uppercase">Menghitung Hari Bahagia</p>
+                        <svg class="w-5 h-5 transform scale-x-[-1]" fill="currentColor" viewBox="0 0 100 100"><path d="M10,50 Q30,40 50,50 T90,50" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+                    </div>
+                    <h3 class="font-serif text-lg text-stone-200 mb-5">Save the Date</h3>
+
+                    <!-- Timer Blocks Grid -->
+                    <div class="grid grid-cols-4 gap-2.5 max-w-xs mx-auto">
+                        <div class="bg-gradient-to-b from-imperial-900 to-imperial-950 border border-gold-600/35 p-2 rounded-lg">
+                            <span id="days" class="block text-2xl font-serif text-gold-500 font-bold">00</span>
+                            <span class="text-[9px] text-stone-400 uppercase tracking-wider">Hari</span>
+                        </div>
+                        <div class="bg-gradient-to-b from-imperial-900 to-imperial-950 border border-gold-600/35 p-2 rounded-lg">
+                            <span id="hours" class="block text-2xl font-serif text-gold-500 font-bold">00</span>
+                            <span class="text-[9px] text-stone-400 uppercase tracking-wider">Jam</span>
+                        </div>
+                        <div class="bg-gradient-to-b from-imperial-900 to-imperial-950 border border-gold-600/35 p-2 rounded-lg">
+                            <span id="minutes" class="block text-2xl font-serif text-gold-500 font-bold">00</span>
+                            <span class="text-[9px] text-stone-400 uppercase tracking-wider">Menit</span>
+                        </div>
+                        <div class="bg-gradient-to-b from-imperial-900 to-imperial-950 border border-gold-600/35 p-2 rounded-lg">
+                            <span id="seconds" class="block text-2xl font-serif text-gold-500 font-bold">00</span>
+                            <span class="text-[9px] text-stone-400 uppercase tracking-wider">Detik</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: EVENT DETAIL -->
+            <section id="event-details" class="py-12 px-5 bg-gradient-to-b from-stone-950 via-imperial-950 to-imperial-900 relative">
+                <!-- Lattice pattern overlay -->
+                <div class="absolute inset-0 premium-oriental-bg opacity-15 pointer-events-none"></div>
+                <div class="w-full relative">
+                    <div class="text-center mb-8">
+                        <span class="text-gold-500 font-serif text-2xl">囍</span>
+                        <h2 class="font-serif text-2xl text-gold-500 mt-1">Detail Acara</h2>
+                        <p class="text-stone-400 text-[10px] tracking-widest uppercase mt-0.5">Waktu & Tempat Pelaksanaan</p>
+                        <div class="h-0.5 w-16 bg-gold-600 mx-auto mt-2"></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Date & Time Box (Imperial Frame Design) -->
+                        <div class="bg-imperial-900/60 p-5 rounded-xl backdrop-blur-sm imperial-frame relative overflow-hidden">
+                            <div class="absolute top-2 left-2 text-gold-500/30 text-xs">卍</div>
+                            <div class="absolute top-2 right-2 text-gold-500/30 text-xs">卍</div>
+                            
+                            <div class="text-gold-500 text-2xl mb-3 text-center">
+                                <i class="fa-regular fa-calendar-check"></i>
+                            </div>
+                            <h3 class="font-serif text-lg text-gold-400 text-center mb-4 text-glow-gold">Waktu Pelaksanaan</h3>
+                            
+                            <ul class="space-y-3.5 text-stone-300 text-xs">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-calendar text-gold-500 mt-0.5 mr-2.5 w-4 text-center shrink-0"></i>
+                                    <span><strong>Hari / Tanggal:</strong><br><span id="event-day-date">Kamis, 12 November 2026</span></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-clock text-gold-500 mt-0.5 mr-2.5 w-4 text-center shrink-0"></i>
+                                    <span><strong>Waktu:</strong><br><span id="event-time">10:00 WIB - Selesai</span></span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Venue Box (Imperial Frame Design) -->
+                        <div class="bg-imperial-900/60 p-5 rounded-xl backdrop-blur-sm flex flex-col justify-between imperial-frame relative overflow-hidden">
+                            <div class="absolute top-2 left-2 text-gold-500/30 text-xs">卍</div>
+                            <div class="absolute top-2 right-2 text-gold-500/30 text-xs">卍</div>
+                            
+                            <div>
+                                <div class="text-gold-500 text-2xl mb-3 text-center">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                                <h3 class="font-serif text-lg text-gold-400 text-center mb-4 text-glow-gold">Lokasi Acara</h3>
+                                
+                                <ul class="space-y-3.5 text-stone-300 text-xs mb-5">
+                                    <li class="flex items-start">
+                                        <i class="fa-solid fa-hotel text-gold-500 mt-0.5 mr-2.5 w-4 text-center shrink-0"></i>
+                                        <span><strong id="venue-hall">Grand Lotus Ballroom</strong><br><span id="venue-hotel">Grand Asia Hotel, Lantai 3</span></span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa-solid fa-location-dot text-gold-500 mt-0.5 mr-2.5 w-4 text-center shrink-0"></i>
+                                        <span id="venue-address">Jl. Boulevard Imperial No. 88, Menteng, Jakarta Pusat</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Open Google Maps Button -->
+                            <div class="text-center pt-2">
+                                <a id="maps-link" href="#" target="_blank" class="inline-flex items-center justify-center w-full px-5 py-3 bg-gradient-to-r from-gold-700 via-gold-500 to-gold-700 hover:scale-[1.01] active:scale-95 text-imperial-950 font-bold rounded-full transition-all text-xs shadow-md">
+                                    <i class="fa-solid fa-location-arrow mr-1.5"></i> Petunjuk Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: RSVP -->
+            <section id="rsvp" class="py-12 px-5 premium-oriental-bg relative">
+                <div class="absolute inset-0 bg-gradient-to-b from-imperial-950/95 to-imperial-950"></div>
+                <div class="relative w-full z-10">
+                    
+                    <div class="text-center mb-8">
+                        <span class="text-gold-500 font-serif text-2xl">囍</span>
+                        <h2 class="font-serif text-2xl text-gold-500 mt-1">Konfirmasi Kehadiran</h2>
+                        <p class="text-stone-400 text-[10px] tracking-widest uppercase mt-0.5">RSVP Form</p>
+                        <div class="h-0.5 w-16 bg-gold-600 mx-auto mt-2"></div>
+                    </div>
+
+                    <!-- RSVP Form Card -->
+                    <div class="bg-imperial-900/60 p-5 rounded-xl shadow-xl backdrop-blur-sm imperial-frame relative overflow-hidden">
+                        <div class="absolute top-2 left-2 text-gold-500/30 text-xs">卍</div>
+                        <div class="absolute top-2 right-2 text-gold-500/30 text-xs">卍</div>
+                        
+                        <form id="rsvp-form" onsubmit="submitRSVP(event)" class="space-y-4">
+                            <div>
+                                <label for="form-name" class="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">Nama Lengkap</label>
+                                <input type="text" id="form-name" required class="w-full bg-imperial-950 border border-gold-600/30 rounded-lg px-3 py-2.5 text-stone-100 placeholder-stone-600 focus:outline-none focus:border-gold-500 text-xs">
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">Status Kehadiran</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label class="flex items-center justify-center p-2.5 bg-imperial-950/80 border border-gold-600/20 rounded-lg cursor-pointer hover:border-gold-500 transition-colors">
+                                        <input type="radio" name="attendance" value="hadir" required class="accent-gold-600 mr-1.5 text-xs">
+                                        <span class="text-xs">Hadir</span>
+                                    </label>
+                                    <label class="flex items-center justify-center p-2.5 bg-imperial-950/80 border border-gold-600/20 rounded-lg cursor-pointer hover:border-gold-500 transition-colors">
+                                        <input type="radio" name="attendance" value="absen" class="accent-gold-600 mr-1.5 text-xs">
+                                        <span class="text-xs">Absen</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="form-pax" class="block text-[10px] uppercase tracking-wider text-stone-400 mb-1">Jumlah Tamu</label>
+                                <select id="form-pax" class="w-full bg-imperial-950 border border-gold-600/30 rounded-lg px-3 py-2.5 text-stone-100 focus:outline-none focus:border-gold-500 text-xs">
+                                    <option value="1">1 Orang</option>
+                                    <option value="2">2 Orang</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-gold-700 via-gold-500 to-gold-700 text-imperial-950 font-bold rounded-lg shadow-md hover:scale-[1.01] active:scale-95 transition-all text-xs uppercase tracking-wider">
+                                Kirim Konfirmasi RSVP
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 6: FOOTER -->
+            <footer class="py-10 bg-imperial-950 border-t border-gold-600/20 text-center px-5 relative overflow-hidden">
+                <div class="absolute inset-0 premium-oriental-bg opacity-20 pointer-events-none"></div>
+                
+                <div class="relative z-10 max-w-sm mx-auto space-y-4">
+                    <span class="text-gold-500 font-serif text-3xl block">囍</span>
+                    <p class="text-stone-400 text-xs leading-relaxed px-2">
+                        Merupakan suatu kehormatan dan kebahagiaan yang mendalam bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+                    </p>
+                    <p id="footer-couple-names" class="text-gold-500 font-serif font-bold text-sm">Gani & Ellen</p>
+                    <div class="h-px w-20 bg-gold-600 mx-auto opacity-30"></div>
+                    <p id="footer-credits" class="text-[9px] text-stone-500 tracking-wider leading-relaxed">
+                        Designed with love for Wedding Ceremony © 2026.<br>
+                        All rights reserved.
+                    </p>
+                </div>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * ==========================================
+         * BAGIAN KONFIGURASI DATA (EDIT DI SINI)
+         * ==========================================
+         */
+        const SANGJIT_CONFIG = {
+            groom: {
+                fullName: "Gani Ariyanto",              /* Nama lengkap pria */
+                nickName: "Gani",                       /* Nama panggilan pria */
+                rank: "Putra",                          /* Status anak */
+                father: "Bapak Suyanto",                /* Nama Ayah pria */
+                mother: "Ibu Ellen Wijaya",             /* Nama Ibu pria */
+                avatar: "" /* Kosongkan / hapus isi jika ingin menggunakan siluet SVG premium default */
+            },
+            bride: {
+                fullName: "Ellen Gracia Hindrawan",     /* Nama lengkap wanita */
+                nickName: "Ellen",                      /* Nama panggilan wanita */
+                rank: "Putri",                          /* Status anak */
+                father: "Bapak Billy Hindrawan",        /* Nama Ayah wanita */
+                mother: "Ibu Ng Fang Fang",             /* Nama Ibu wanita */
+                avatar: "" /* Kosongkan / hapus isi jika ingin menggunakan siluet SVG premium default */
+            },
+            event: {
+                dayDate: "Kamis, 12 November 2026",     /* Format hari & tanggal */
+                countdownTarget: "Nov 12, 2026 10:00:00", /* Format tanggal target untuk timer mundur */
+                time: "10:00 WIB - Selesai",            /* Waktu Acara */
+                venue: "Grand Lotus Ballroom",          /* Nama Ruangan/Hall */
+                hotel: "Grand Asia Hotel, Lantai 3",    /* Nama Gedung/Hotel */
+                address: "Jl. Boulevard Imperial No. 88, Menteng, Jakarta Pusat", /* Alamat lengkap */
+                mapsUrl: "https://maps.google.com"      /* Tautan Google Maps lokasi acara */
+            }
+        };
+
+        let audioPromise = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply configuration into DOM
+            document.getElementById('web-title').innerText = `The Sangjit Ceremony of ${SANGJIT_CONFIG.groom.nickName} & ${SANGJIT_CONFIG.bride.nickName}`;
+            document.getElementById('cover-couple-names').innerText = `${SANGJIT_CONFIG.groom.nickName} & ${SANGJIT_CONFIG.bride.nickName}`;
+            document.getElementById('cover-event-date').innerText = SANGJIT_CONFIG.event.dayDate;
+            
+            document.getElementById('hero-groom-name').innerText = SANGJIT_CONFIG.groom.nickName;
+            document.getElementById('hero-bride-name').innerText = SANGJIT_CONFIG.bride.nickName;
+            
+            // Groom profile details
+            if (SANGJIT_CONFIG.groom.avatar) {
+                document.getElementById('groom-img').src = SANGJIT_CONFIG.groom.avatar;
+                document.getElementById('groom-img').classList.remove('hidden');
+                document.getElementById('groom-placeholder').classList.add('hidden');
+            }
+            document.getElementById('groom-fullname').innerText = SANGJIT_CONFIG.groom.fullName;
+            document.getElementById('groom-rank').innerText = SANGJIT_CONFIG.groom.rank;
+            document.getElementById('groom-father').innerText = SANGJIT_CONFIG.groom.father;
+            document.getElementById('groom-mother').innerText = SANGJIT_CONFIG.groom.mother;
+
+            // Bride profile details
+            if (SANGJIT_CONFIG.bride.avatar) {
+                document.getElementById('bride-img').src = SANGJIT_CONFIG.bride.avatar;
+                document.getElementById('bride-img').classList.remove('hidden');
+                document.getElementById('bride-placeholder').classList.add('hidden');
+            }
+            document.getElementById('bride-fullname').innerText = SANGJIT_CONFIG.bride.fullName;
+            document.getElementById('bride-rank').innerText = SANGJIT_CONFIG.bride.rank;
+            document.getElementById('bride-father').innerText = SANGJIT_CONFIG.bride.father;
+            document.getElementById('bride-mother').innerText = SANGJIT_CONFIG.bride.mother;
+
+            // Event details
+            document.getElementById('event-day-date').innerText = SANGJIT_CONFIG.event.dayDate;
+            document.getElementById('event-time').innerText = SANGJIT_CONFIG.event.time;
+            document.getElementById('venue-hall').innerText = SANGJIT_CONFIG.event.venue;
+            document.getElementById('venue-hotel').innerText = SANGJIT_CONFIG.event.hotel;
+            document.getElementById('venue-address').innerText = SANGJIT_CONFIG.event.address;
+            document.getElementById('maps-link').href = SANGJIT_CONFIG.event.mapsUrl;
+
+            // Footer credits
+            document.getElementById('footer-couple-names').innerText = `${SANGJIT_CONFIG.groom.nickName} & ${SANGJIT_CONFIG.bride.nickName}`;
+            document.getElementById('footer-credits').innerHTML = `Designed with love for ${SANGJIT_CONFIG.groom.nickName} & ${SANGJIT_CONFIG.bride.nickName} Sangjit Ceremony © ${new Date().getFullYear()}.<br>All rights reserved.`;
+            document.getElementById('cover-bottom-credit').innerText = `${SANGJIT_CONFIG.groom.nickName} & ${SANGJIT_CONFIG.bride.nickName} · 2026`;
+
+            // Personalized invitation parameter reader
+            const params = new URLSearchParams(window.location.search);
+            const toGuest = params.get('to');
+            if (toGuest) {
+                document.getElementById('guest-name').innerText = decodeURIComponent(toGuest);
+            }
+
+            startCountdown();
+            initBlossoms();
+        });
+
+        function openInvitation() {
+            const overlay = document.getElementById('cover-overlay');
+            const mainContent = document.getElementById('main-content');
+            const musicBtn = document.getElementById('music-btn');
+            const audio = document.getElementById('bg-music');
+
+            overlay.classList.add('opacity-0', 'scale-110');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1000);
+
+            mainContent.classList.remove('hidden');
+            musicBtn.classList.remove('hidden');
+
+            // Play music automatically once user interacts with "Buka Undangan"
+            playAudio(audio);
+        }
+
+        function playAudio(audio) {
+            audioPromise = audio.play();
+            if (audioPromise !== undefined) {
+                audioPromise.then(() => {
+                    document.getElementById('music-icon').className = "fa-solid fa-compact-disc text-sm animate-spin-slow";
+                }).catch(e => {
+                    console.log("Autoplay blocked or aborted:", e);
+                });
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const icon = document.getElementById('music-icon');
+            
+            if (audio.paused) {
+                playAudio(audio);
+            } else {
+                if (audioPromise !== undefined && audioPromise !== null) {
+                    audioPromise.then(() => {
+                        audio.pause();
+                        icon.className = "fa-solid fa-music text-sm";
+                    }).catch(() => {
+                        audio.pause();
+                        icon.className = "fa-solid fa-music text-sm";
+                    });
+                } else {
+                    audio.pause();
+                    icon.className = "fa-solid fa-music text-sm";
+                }
+            }
+        }
+
+        function startCountdown() {
+            const targetDate = new Date(SANGJIT_CONFIG.event.countdownTarget).getTime();
+
+            const interval = setInterval(() => {
+                const now = new Date().getTime();
+                const difference = targetDate - now;
+
+                if (difference <= 0) {
+                    clearInterval(interval);
+                    document.getElementById('days').innerText = "00";
+                    document.getElementById('hours').innerText = "00";
+                    document.getElementById('minutes').innerText = "00";
+                    document.getElementById('seconds').innerText = "00";
+                    return;
+                }
+
+                const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(d).padStart(2, '0');
+                document.getElementById('hours').innerText = String(h).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        function submitRSVP(event) {
+            event.preventDefault();
+            const name = document.getElementById('form-name').value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const pax = document.getElementById('form-pax').value;
+
+            if(!name) return;
+
+            document.getElementById('rsvp-form').reset();
+
+            const successBox = document.createElement('div');
+            successBox.className = "absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 bg-imperial-900 border-2 border-gold-600 p-5 rounded-2xl shadow-2xl text-center max-w-[280px] w-11/12 animate__animated animate__bounceIn";
+            successBox.innerHTML = `
+                <span class="text-gold-500 text-4xl mb-3 block">囍</span>
+                <h4 class="font-serif text-base text-gold-400 mb-1.5">Terima Kasih Banyak!</h4>
+                <p class="text-stone-300 text-xs mb-4">Konfirmasi kehadiran RSVP Anda [${attendance === 'hadir' ? 'Hadir - ' + pax + ' Orang' : 'Absen'}] berhasil dikirim.</p>
+                <button onclick="this.parentElement.remove()" class="px-5 py-1.5 bg-gold-600 hover:bg-gold-500 text-imperial-950 font-bold rounded-full text-[10px] uppercase tracking-widest">Tutup</button>
+            `;
+            document.querySelector('#main-content').appendChild(successBox);
+        }
+
+        function initBlossoms() {
+            const canvas = document.getElementById('blossom-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = canvas.parentElement.clientWidth;
+            let height = canvas.height = canvas.parentElement.clientHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = canvas.parentElement.clientWidth;
+                height = canvas.height = canvas.parentElement.clientHeight;
+            });
+
+            class Blossom {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * -height;
+                    this.size = Math.random() * 6 + 3;
+                    this.speedX = Math.random() * 1.2 - 0.4;
+                    this.speedY = Math.random() * 0.8 + 0.8;
+                    this.opacity = Math.random() * 0.6 + 0.4;
+                    this.rotation = Math.random() * 360;
+                    this.spin = Math.random() * 1.2 - 0.6;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.rotation += this.spin;
+
+                    if (this.y > height) {
+                        this.y = -20;
+                        this.x = Math.random() * width;
+                        this.opacity = Math.random() * 0.6 + 0.4;
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate((this.rotation * Math.PI) / 180);
+                    ctx.globalAlpha = this.opacity;
+                    
+                    ctx.fillStyle = '#fca5a5'; /* Tailwind rose-300 */
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size, -this.size / 2, -this.size, this.size, 0, this.size * 1.5);
+                    ctx.bezierCurveTo(this.size, this.size, this.size, -this.size / 2, 0, 0);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 0.4;
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+            }
+
+            const blossomCount = 25;
+            const blossomArray = [];
+            for (let i = 0; i < blossomCount; i++) {
+                blossomArray.push(new Blossom());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                blossomArray.forEach(blossom => {
+                    blossom.update();
+                    blossom.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+    </script>
+</body>
+</html>
